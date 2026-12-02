@@ -11,6 +11,7 @@ class GildedRose {
     private static final String AGED_BRIE = "Aged Brie";
     private static final String BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert";
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+    private static final String CONJURED = "Conjured Mana Cake";
 
     private static final int MAX_QUALITY = 50;
 
@@ -83,6 +84,19 @@ class GildedRose {
                     if (/*items[i].quality < 50*/bellowMaxQuality(/*items[i]*/item)) {
                         /*items[i]*/item.quality = /*items[i]item.quality + 1*/addOneQuality(/*items[i]*/item);
                     }
+                }
+            }
+            
+            if (item.name.equals(CONJURED)) {
+                //item.sellIn = item.sellIn - 1;
+                if (item.sellIn > 0) {
+                    item.quality = substractOneQuality(item);
+                } else {
+                    item.quality = item.quality - 2;
+                }
+
+                if (item.quality < 0) {
+                    item.quality = 0;
                 }
             }
         }
