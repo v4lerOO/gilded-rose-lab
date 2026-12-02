@@ -18,7 +18,7 @@ class GildedRose {
                 }
             } else {
                 if (items[i].quality < 50) {
-                    items[i].quality = items[i].quality + 1;
+                    items[i].quality = items[i].quality + 1; // El +1 lo jode to
 
                     if (items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
                         if (items[i].sellIn < 11) {
@@ -54,6 +54,21 @@ class GildedRose {
                 } else {
                     if (items[i].quality < 50) {
                         items[i].quality = items[i].quality + 1;
+                    }
+                }
+            }
+
+            // Conjured item logic
+            if (items[i].name.equals("Conjured Mana Cake")) {
+                if (items[i].quality > 0) {
+                    items[i].quality = items[i].quality - 1;
+                    if (items[i].quality < 0) {
+                        items[i].quality = 0;
+                    }
+                } else if (items[i].sellIn < 0) {
+                    items[i].quality = items[i].quality - 4;
+                    if (items[i].quality < 0) {
+                        items[i].quality = 0;
                     }
                 }
             }
